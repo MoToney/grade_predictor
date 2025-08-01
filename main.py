@@ -26,3 +26,12 @@ X = df.drop(columns=['G3'])
 
 # B2: build the AI/ML algorithm
 rf = RandomForestRegressor(n_estimators=100)
+
+# B3: trains the model
+
+# split the data, 80 percent for training and 20 percent for testing
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=8)
+# train
+rf.fit(X_train, y_train)
+# predict on the test data
+y_pred = rf.predict(X_test)
