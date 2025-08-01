@@ -35,3 +35,26 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 rf.fit(X_train, y_train)
 # predict on the test data
 y_pred = rf.predict(X_test)
+
+# B4: evaluate performance
+
+# return value of the RMSE evaluation metric based on the predictions compared to the actual grade
+print("MSE:", round(mean_squared_error(y_test, y_pred),2))
+# return value of the MAE evaluation metric based on the predictions compared to the actual grade
+print("MAE:", round(mean_absolute_error(y_test, y_pred),2))
+# return value of the MAPE evaluation metric based on the predictions compared to the actual grade
+print("MAPE:", round(mean_absolute_percentage_error(y_test, y_pred),2))
+# return value of the R-squared evaluation metric based on the predictions compared to the grade
+print("R2:", round(r2_score(y_test, y_pred),2))
+
+# gauge what features are important to the model
+importances = rf.feature_importances_
+feature_names = X.columns
+importance_df = pd.DataFrame({'feature': feature_names, 'importance': importances})
+importance_df = importance_df.sort_values(by='importance', ascending=False)
+
+plt.figure(figsize=(10, 6))
+sns.barplot(x='importance', y='feature', data=importance_df.head(15))
+plt.title('Top 15 Feature Importances (Random Forest)')
+plt.tight_layout()
+plt.show()

@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="204a991f-c220-403c-ae57-6ba342430c88" name="Changes" comment="Step B1 &#10;preprocess.py:&#10;    - encodes the categorical features using Ordinal or One Hot Encoding depending on the amount of values represented by the feature&#10;    - scales the numerical features using Standard or Robust Scaling depending on the significance of the feature's outliers&#10;    - drops columns B1 and B2 because they are extremely correlated to the target variable and could cause a data leak&#10;    - creates an preprocessed csv named student_mat_preprocessed.csv">
-      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="204a991f-c220-403c-ae57-6ba342430c88" name="Changes" comment="Step B3&#10;preprocess.py:&#10;- trains the model from B2 on the training data" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -81,7 +78,7 @@
       <updated>1754045156522</updated>
       <workItem from="1754045157820" duration="16864000" />
       <workItem from="1754066569879" duration="81000" />
-      <workItem from="1754066719767" duration="664000" />
+      <workItem from="1754066719767" duration="989000" />
     </task>
     <task id="LOCAL-00001" summary="first commit">
       <option name="closed" value="true" />
@@ -123,7 +120,23 @@
       <option name="project" value="LOCAL" />
       <updated>1754067240385</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Step B2&#10;preprocess.py:&#10;- builds the random forest regressor machine learning algorithm &#10;- establishes X and Y from the dataset">
+      <option name="closed" value="true" />
+      <created>1754067459991</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1754067459991</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Step B3&#10;preprocess.py:&#10;- trains the model from B2 on the training data">
+      <option name="closed" value="true" />
+      <created>1754067697053</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1754067697053</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -154,7 +167,9 @@
     <MESSAGE value="Step B1&#10;preprocess.py:&#10;    - applies handling for potential missing values (N/A currently)&#10;    - encodes categorical features (ordinal or one hot encoding) depending on the amount of potential values&#10;    - scales numerical features (standard or robust) depending on the significance of outliers&#10;    - creates a csv of the preprocessed data" />
     <MESSAGE value="Step B1 amendment&#10;preprocess.py:&#10;    - drop columns B1 and B2 because they are extremely correlated to the target variable and could cause a data leak&#10;    - creates new student_mat_preprocessed.csv that reflects the changes" />
     <MESSAGE value="Step B1 &#10;preprocess.py:&#10;    - encodes the categorical features using Ordinal or One Hot Encoding depending on the amount of values represented by the feature&#10;    - scales the numerical features using Standard or Robust Scaling depending on the significance of the feature's outliers&#10;    - drops columns B1 and B2 because they are extremely correlated to the target variable and could cause a data leak&#10;    - creates an preprocessed csv named student_mat_preprocessed.csv" />
-    <option name="LAST_COMMIT_MESSAGE" value="Step B1 &#10;preprocess.py:&#10;    - encodes the categorical features using Ordinal or One Hot Encoding depending on the amount of values represented by the feature&#10;    - scales the numerical features using Standard or Robust Scaling depending on the significance of the feature's outliers&#10;    - drops columns B1 and B2 because they are extremely correlated to the target variable and could cause a data leak&#10;    - creates an preprocessed csv named student_mat_preprocessed.csv" />
+    <MESSAGE value="Step B2&#10;preprocess.py:&#10;- builds the random forest regressor machine learning algorithm &#10;- establishes X and Y from the dataset" />
+    <MESSAGE value="Step B3&#10;preprocess.py:&#10;- trains the model from B2 on the training data" />
+    <option name="LAST_COMMIT_MESSAGE" value="Step B3&#10;preprocess.py:&#10;- trains the model from B2 on the training data" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$fix_csv.coverage" NAME="fix_csv Coverage Results" MODIFIED="1754046775603" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
