@@ -2,16 +2,11 @@ import pandas as pd
 import numpy as np
 import seaborn as sns
 from matplotlib import pyplot as plt
-
-from scipy.stats import chi2_contingency
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_absolute_percentage_error, root_mean_squared_error, r2_score, mean_squared_error, \
     mean_absolute_error
-from sklearn.model_selection import train_test_split
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler, RobustScaler
-from sklearn.compose import ColumnTransformer
+from sklearn.model_selection import train_test_split, KFold
+from sklearn.model_selection import KFold
+from sklearn.ensemble import RandomForestRegressor
 
 # load data
 file = "student_mat_preprocessed.csv"
@@ -24,28 +19,47 @@ y = df['G3']
 # use all other features as X
 X = df.drop(columns=['G3'])
 
-# B2: build the AI/ML algorithm
-rf = RandomForestRegressor(n_estimators=100)
-
-# B3: trains the model
-
-# split the data, 80 percent for training and 20 percent for testing
+# Split data 80% for training, 20% for testing
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=8)
-# train
-rf.fit(X_train, y_train)
-# predict on the test data
-y_pred = rf.predict(X_test)
+
+# B5: added cross validation in the form of Kfold
+results = [] # array to for test scores of each split
+
+kf = KFold(n_splits=5, shuffle=True, random_state=8) # 5 split K-Fold
+r2s, rmses, maes = [], [], [] # list to hold each performance metric
+
+# for each split run a mini test
+for train_idx, val_idx in kf.split(X_train):
+    X_tr, X_val = X_train.iloc[train_idx], X_train.iloc[val_idx]
+    y_tr, y_val = y_train.iloc[train_idx], y_train.iloc[val_idx]
+    model = RandomForestRegressor(n_estimators=100, random_state=8)
+    model.fit(X_tr, y_tr)
+    y_pred = model.predict(X_val)
+    r2s.append(r2_score(y_val, y_pred))
+    rmses.append(root_mean_squared_error(y_val, y_pred))
+    maes.append(mean_absolute_error(y_val, y_pred))
+
+    # add performance metrics to the array
+    results.append({
+        'avg_r2': np.mean(r2s),
+        'avg_rmse': np.mean(rmses),
+        'avg_mae': np.mean(maes)
+    })
+
+# View results
+for r in results:
+    print(f"R2: {r['avg_r2']:.2f}, RMSE: {r['avg_rmse']:.2f}, MAE: {r['avg_mae']:.2f}")
 
 # B4: evaluate performance
+rf = RandomForestRegressor(n_estimators=100, random_state=8)
+rf.fit(X_train, y_train)
+y_pred = rf.predict(X_test)
 
-# return value of the RMSE evaluation metric based on the predictions compared to the actual grade
-print("MSE:", round(mean_squared_error(y_test, y_pred),2))
-# return value of the MAE evaluation metric based on the predictions compared to the actual grade
-print("MAE:", round(mean_absolute_error(y_test, y_pred),2))
-# return value of the MAPE evaluation metric based on the predictions compared to the actual grade
-print("MAPE:", round(mean_absolute_percentage_error(y_test, y_pred),2))
-# return value of the R-squared evaluation metric based on the predictions compared to the grade
-print("R2:", round(r2_score(y_test, y_pred),2))
+print("\n--- Final Evaluation on Holdout Set ---")
+print("MSE:", round(root_mean_squared_error(y_test, y_pred), 2))
+print("MAE:", round(mean_absolute_error(y_test, y_pred), 2))
+# MAPE DOES NOT FIT THE DATASET BECAUSE Y VALUE IS TOO LOW
+print("R2:", round(r2_score(y_test, y_pred), 2))
 
 # gauge what features are important to the model
 importances = rf.feature_importances_
