@@ -4,7 +4,37 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="204a991f-c220-403c-ae57-6ba342430c88" name="Changes" comment="Step B3&#10;preprocess.py:&#10;- trains the model from B2 on the training data" />
+    <list default="true" id="204a991f-c220-403c-ae57-6ba342430c88" name="Changes" comment="Step B5 &#10;main.py:&#10;- adds 5 fold K-fold for cross validation&#10;- removes MAPE metric evaluation because it doesnt fit the dataset">
+      <change afterPath="$PROJECT_DIR$/.idea/d683-advanced-ai-and-ml.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/LICENSE" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/logs/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/notebooks/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/notebooks/eda.ipynb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/notebooks/help.ipynb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/config/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/config/config.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/data/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/data/load_data.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/data/processed/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/data/raw/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/build_features.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/select_features.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/models/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/models/evaluate_model.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/models/train_model.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/utils/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/utils/helpers.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/utils/logger.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/preprocess.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/preprocess_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/student_mat_preprocessed.csv" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,9 +43,13 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Jupyter Notebook" />
         <option value="Python Script" />
       </list>
     </option>
+  </component>
+  <component name="FormatOnSaveOptions">
+    <option name="myRunOnSave" value="true" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -50,18 +84,39 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.fix_csv.executor": "Run",
-    "Python.main.executor": "Run",
-    "Python.preprocess.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "working",
-    "ignore.virus.scanning.warn.message": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.GradientBoosted.executor&quot;: &quot;Run&quot;,
+    &quot;Python.RandomForest.executor&quot;: &quot;Run&quot;,
+    &quot;Python.build_features.executor&quot;: &quot;Run&quot;,
+    &quot;Python.cat_boost.executor&quot;: &quot;Run&quot;,
+    &quot;Python.evaluate_model.executor&quot;: &quot;Run&quot;,
+    &quot;Python.fix_csv.executor&quot;: &quot;Run&quot;,
+    &quot;Python.gradient_boosted.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.preprocess.executor&quot;: &quot;Run&quot;,
+    &quot;Python.preprocess_data.executor&quot;: &quot;Run&quot;,
+    &quot;Python.random_forest.executor&quot;: &quot;Run&quot;,
+    &quot;Python.select_features.executor&quot;: &quot;Run&quot;,
+    &quot;Python.stacked_ensemble.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;working&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\maurice\PycharmProjects\d683-advanced-ai-and-ml\src\data\raw" />
+      <recent name="C:\Users\maurice\PycharmProjects\d683-advanced-ai-and-ml\src\models" />
+      <recent name="C:\Users\maurice\PycharmProjects\d683-advanced-ai-and-ml\src" />
+      <recent name="C:\Users\maurice\PycharmProjects\d683-advanced-ai-and-ml\src\data" />
+      <recent name="C:\Users\maurice\PycharmProjects\d683-advanced-ai-and-ml" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -78,7 +133,13 @@
       <updated>1754045156522</updated>
       <workItem from="1754045157820" duration="16864000" />
       <workItem from="1754066569879" duration="81000" />
-      <workItem from="1754066719767" duration="989000" />
+      <workItem from="1754066719767" duration="20431000" />
+      <workItem from="1754153007626" duration="2418000" />
+      <workItem from="1754276366075" duration="2189000" />
+      <workItem from="1754278588102" duration="7318000" />
+      <workItem from="1754292138158" duration="30178000" />
+      <workItem from="1754406493608" duration="3908000" />
+      <workItem from="1754411518037" duration="6177000" />
     </task>
     <task id="LOCAL-00001" summary="first commit">
       <option name="closed" value="true" />
@@ -136,7 +197,23 @@
       <option name="project" value="LOCAL" />
       <updated>1754067697053</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Step B4&#10;preprocess.py:&#10;- prints the MSE, MAE, MAPE, R2 of the model&#10;- prints a graph that shows the feature importances of the model">
+      <option name="closed" value="true" />
+      <created>1754067905903</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1754067905903</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Step B5 &#10;main.py:&#10;- adds 5 fold K-fold for cross validation&#10;- removes MAPE metric evaluation because it doesnt fit the dataset">
+      <option name="closed" value="true" />
+      <created>1754134974788</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1754134974788</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -169,11 +246,23 @@
     <MESSAGE value="Step B1 &#10;preprocess.py:&#10;    - encodes the categorical features using Ordinal or One Hot Encoding depending on the amount of values represented by the feature&#10;    - scales the numerical features using Standard or Robust Scaling depending on the significance of the feature's outliers&#10;    - drops columns B1 and B2 because they are extremely correlated to the target variable and could cause a data leak&#10;    - creates an preprocessed csv named student_mat_preprocessed.csv" />
     <MESSAGE value="Step B2&#10;preprocess.py:&#10;- builds the random forest regressor machine learning algorithm &#10;- establishes X and Y from the dataset" />
     <MESSAGE value="Step B3&#10;preprocess.py:&#10;- trains the model from B2 on the training data" />
-    <option name="LAST_COMMIT_MESSAGE" value="Step B3&#10;preprocess.py:&#10;- trains the model from B2 on the training data" />
+    <MESSAGE value="Step B4&#10;preprocess.py:&#10;- prints the MSE, MAE, MAPE, R2 of the model&#10;- prints a graph that shows the feature importances of the model" />
+    <MESSAGE value="Step B5 &#10;main.py:&#10;- adds 5 fold K-fold for cross validation&#10;- removes MAPE metric evaluation because it doesnt fit the dataset" />
+    <option name="LAST_COMMIT_MESSAGE" value="Step B5 &#10;main.py:&#10;- adds 5 fold K-fold for cross validation&#10;- removes MAPE metric evaluation because it doesnt fit the dataset" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$random_forest.coverage" NAME="random_forest Coverage Results" MODIFIED="1754153551234" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$GradientBoosted.coverage" NAME="GradientBoosted Coverage Results" MODIFIED="1754144415407" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$evaluate_model.coverage" NAME="evaluate_model Coverage Results" MODIFIED="1754407941898" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/models" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$build_features.coverage" NAME="build_features Coverage Results" MODIFIED="1754402384996" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/features" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$select_features.coverage" NAME="select_features Coverage Results" MODIFIED="1754412121744" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/features" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$gradient_boosted.coverage" NAME="gradient_boosted Coverage Results" MODIFIED="1754279068040" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/other_modules" />
     <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$fix_csv.coverage" NAME="fix_csv Coverage Results" MODIFIED="1754046775603" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$main.coverage" NAME="main Coverage Results" MODIFIED="1754067265557" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$preprocess.coverage" NAME="preprocess Coverage Results" MODIFIED="1754066983700" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$main.coverage" NAME="main Coverage Results" MODIFIED="1754416981680" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$RandomForest.coverage" NAME="RandomForest Coverage Results" MODIFIED="1754144290954" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$preprocess.coverage" NAME="preprocess Coverage Results" MODIFIED="1754143624522" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$stacked_ensemble.coverage" NAME="stacked_ensemble Coverage Results" MODIFIED="1754148550104" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$preprocess_data.coverage" NAME="preprocess_data Coverage Results" MODIFIED="1754404916219" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/data" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$cat_boost.coverage" NAME="cat_boost Coverage Results" MODIFIED="1754277402595" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/other_modules" />
   </component>
 </project>

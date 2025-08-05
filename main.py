@@ -1,74 +1,95 @@
-import pandas as pd
-import numpy as np
-import seaborn as sns
-from matplotlib import pyplot as plt
-from sklearn.metrics import mean_absolute_percentage_error, root_mean_squared_error, r2_score, mean_squared_error, \
-    mean_absolute_error
-from sklearn.model_selection import train_test_split, KFold
-from sklearn.model_selection import KFold
-from sklearn.ensemble import RandomForestRegressor
+from typing import Optional
+import joblib
+import yaml
+import logging
+from src.data.load_data import load_csv
+from src.data.preprocess_data import preprocess_and_transform, split_data
+from src.features.select_features import remove_highly_correlated, drop_unwanted_columns
+from src.features.build_features import add_feature_engineering
+from src.models.train_model import train_model
+from src.models.evaluate_model import evaluate_model
+from src.utils.logger import get_logger
 
-# load data
-file = "student_mat_preprocessed.csv"
-df = pd.read_csv(file, sep=',')
-print(df.head())
-corr = df.corr()
 
-# set G3 as the target variable
-y = df['G3']
-# use all other features as X
-X = df.drop(columns=['G3'])
+def main(config_path: str, file: Optional[str] = None, model: Optional[str] = 'random_forest'):
+    # Setup logging
+    logger = get_logger(__name__)
+    logger.info(f"Starting pipeline with config: {config_path}")
 
-# Split data 80% for training, 20% for testing
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=8)
+    # Load config
+    with open(config_path, 'r') as f:
+        config = yaml.safe_load(f)
+        target_column = config.get('target_column', 'G3')
+        model_names = config.get('models', [])
 
-# B5: added cross validation in the form of Kfold
-results = [] # array to for test scores of each split
+    if not file:
+        # Load raw data
+        data_path = config['data']['filepath']
+        df = load_csv(data_path, sep=';')
+        # Basic preprocessing
+        df, y, preprocessor = preprocess_and_transform(df, target_column=target_column, model_type="tree")
+        # Feature engineering
+        df = add_feature_engineering(df)
+        df = remove_highly_correlated(df)
+    else:
+        df = load_csv(file)
+        if target_column not in df.columns:
+            raise ValueError(f"Target column '{target_column}' not found in provided file: {file}")
 
-kf = KFold(n_splits=5, shuffle=True, random_state=8) # 5 split K-Fold
-r2s, rmses, maes = [], [], [] # list to hold each performance metric
+    X_train, X_test, y_train, y_test = split_data(df, target_column=target_column)
 
-# for each split run a mini test
-for train_idx, val_idx in kf.split(X_train):
-    X_tr, X_val = X_train.iloc[train_idx], X_train.iloc[val_idx]
-    y_tr, y_val = y_train.iloc[train_idx], y_train.iloc[val_idx]
-    model = RandomForestRegressor(n_estimators=100, random_state=8)
-    model.fit(X_tr, y_tr)
-    y_pred = model.predict(X_val)
-    r2s.append(r2_score(y_val, y_pred))
-    rmses.append(root_mean_squared_error(y_val, y_pred))
-    maes.append(mean_absolute_error(y_val, y_pred))
+    if model == 'all':
+        # Train and evaluate each model listed in config
+        for model_name in model_names:
+            logger.info(f"Training model: {model_name}")
+            try:
+                model, best_params, best_score = train_model(
+                    X_train, y_train, model_name=model_name, config=config)
+                logger.info(f"Evaluating model: {model_name}")
+                evaluate_model(model, X_test, y_test)
 
-    # add performance metrics to the array
-    results.append({
-        'avg_r2': np.mean(r2s),
-        'avg_rmse': np.mean(rmses),
-        'avg_mae': np.mean(maes)
-    })
+                # Save model and preprocessor
+                model_save_path = f"models/{model_name}.joblib"
+                joblib.dump(model, model_save_path)
+                logger.info(f"Saved {model_name} model.")
+                if not file:
+                    preprocessor_save_path = f"models/{model_name}_preprocessor.joblib"
+                    joblib.dump(preprocessor, preprocessor_save_path)
+                    logger.info(f"Saved {model_name} preprocessor.")
 
-# View results
-for r in results:
-    print(f"R2: {r['avg_r2']:.2f}, RMSE: {r['avg_rmse']:.2f}, MAE: {r['avg_mae']:.2f}")
+            except Exception as e:
+                logger.error(f"Failed training {model_name}: {e}")
+    elif model in model_names:
+        logger.info(f"Training model: {model}")
+        try:
+            model, best_params, best_score = train_model(
+                X_train, y_train, model_name=model, config=config)
 
-# B4: evaluate performance
-rf = RandomForestRegressor(n_estimators=100, random_state=8)
-rf.fit(X_train, y_train)
-y_pred = rf.predict(X_test)
+            logger.info(f"Evaluating model: {model}")
+            evaluate_model(model, X_test, y_test)
 
-print("\n--- Final Evaluation on Holdout Set ---")
-print("MSE:", round(root_mean_squared_error(y_test, y_pred), 2))
-print("MAE:", round(mean_absolute_error(y_test, y_pred), 2))
-# MAPE DOES NOT FIT THE DATASET BECAUSE Y VALUE IS TOO LOW
-print("R2:", round(r2_score(y_test, y_pred), 2))
+            # Save model and preprocessor
+            model_save_path = f"models/{model}.joblib"
+            joblib.dump(model, model_save_path)
+            logger.info(f"Saved {model} model.")
+            if not file:
+                preprocessor_save_path = f"models/{model}_preprocessor.joblib"
+                joblib.dump(preprocessor, preprocessor_save_path)
+                logger.info(f"Saved {model} preprocessor.")
 
-# gauge what features are important to the model
-importances = rf.feature_importances_
-feature_names = X.columns
-importance_df = pd.DataFrame({'feature': feature_names, 'importance': importances})
-importance_df = importance_df.sort_values(by='importance', ascending=False)
+        except Exception as e:
+            logger.error(f"Failed training {model}: {e}")
 
-plt.figure(figsize=(10, 6))
-sns.barplot(x='importance', y='feature', data=importance_df.head(15))
-plt.title('Top 15 Feature Importances (Random Forest)')
-plt.tight_layout()
-plt.show()
+    logger.info("Pipeline execution complete.")
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Run ML training pipeline.")
+    parser.add_argument('--config', type=str, default='src/config/config.yaml', help='Path to config file.')
+    parser.add_argument('--file', type=str, default='src/data/processed/processed_no_correlated_features.csv',
+                        help='Optional file path to override default input.')
+    parser.add_argument('--model', type=str, default='random_forest', )
+    args = parser.parse_args()
+    main(config_path=args.config, file=args.file, model=args.model)
