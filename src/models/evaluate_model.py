@@ -29,6 +29,14 @@ def evaluate_model(model, X_test, y_test):
     return evaluate_regression(y_test, y_pred)
 
 
+def train_and_evaluate_model(X_train, y_train, X_test, y_test, model_name, config):
+    logger.info(f"Training model: {model_name}")
+    model, bp, bs = train_model(X_train, y_train, model_name, config)
+    logger.info(f"Evaluating model: {model}")
+    evaluate_model(model, X_test, y_test)
+    return None
+
+
 """def evaluate_model_from_config(model_name: str, config_path: str = '../config/config.yaml'):
     config = load_config(config_path)
 

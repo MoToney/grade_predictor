@@ -3,7 +3,6 @@ target_column: "G3"
 test_size: 0.2
 random_state: 42
 scoring_metric: "neg_mean_squared_error"
-
 data:
   filepath: "C:/Users/maurice/OneDrive/Desktop/student-mat.csv"
 
@@ -14,7 +13,7 @@ models:
   - gradient_boosting
   #- cat_boost
   #- svm
-  #- stacked_ensemble
+  - stacking
 
 # Hyperparameter grids for tuning
 param_grid:
@@ -39,7 +38,7 @@ param_grid:
     min_samples_split: [ 2, 5 ]
     max_features: [ 'sqrt', null ]
 
-  ##cat_boost:
+  #cat_boost:
   #  iterations: [ 100, 300 ]
   #  depth: [ 4, 6, 8 ]
   #  learning_rate: [ 0.01, 0.1 ]

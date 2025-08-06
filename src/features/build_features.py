@@ -113,6 +113,9 @@ def interaction_alc_goout(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def engagement_score(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    factors how many positive things the student is engaged in
+    """
     df['engagement_score'] = df[['activities', 'nursery', 'higher', 'internet', 'paid']].replace(
         {'yes': 1, 'no': 0}).sum(
         axis=1)
@@ -120,13 +123,18 @@ def engagement_score(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def at_risk_score(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    factors failures, absences, low support, health, if single parent, or alone
+    """
     df['risk_index'] = df[
         ['multiple_failures', 'high_absences', 'low_support_poor_health', 'is_alone', 'single_parent']].sum(axis=1)
     return df
 
 
 def parent_similarity(df: pd.DataFrame) -> pd.DataFrame:
-    # Education difference
+    """
+    Evaluates how similar the parents education and jobs are
+    """
     df['parent_edu_diff'] = (df['Medu'] - df['Fedu']).abs()
 
     # Job match flag: 1 if both parents have the same job, else 0

@@ -7,6 +7,9 @@ logger = get_logger(__name__)
 
 
 def load_csv(filepath: str, **kwargs) -> pd.DataFrame:
+    """
+    create DataFrame from csv file path
+    """
     logger.info(f"Loading data from {filepath}")
 
     if not os.path.exists(filepath):

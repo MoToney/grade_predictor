@@ -4,35 +4,21 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="204a991f-c220-403c-ae57-6ba342430c88" name="Changes" comment="Step B5 &#10;main.py:&#10;- adds 5 fold K-fold for cross validation&#10;- removes MAPE metric evaluation because it doesnt fit the dataset">
-      <change afterPath="$PROJECT_DIR$/.idea/d683-advanced-ai-and-ml.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/LICENSE" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logs/__init__.py" afterDir="false" />
+    <list default="true" id="204a991f-c220-403c-ae57-6ba342430c88" name="Changes" comment="Project Restructuring and Modularization&#10;- adds packages for data, features, models, and utils, &#10;- data package hosts: &#10;&#9;-specific csv's (e.g. csv with no feature engineering, csv that includes G1 and G2)&#10;&#9;- load_data file with method for loading the csv&#10;&#9;- preprocess data file with methods for encoding, scaling, building custom csvs, and splitting the dataframe into test and training datasets&#10;&#10;- features package hosts:&#10;&#9;- build_features.py for feature engineering&#10;&#9;- select_features.py for dropping features, and looking at feature importance and  select k best&#10;&#10;- models package hosts: &#10;&#9;- train_model.py for returning the best model after hyperparameter tuning and &#9;saving the model for future use&#9;&#10;&#9;- evaluate_model.py for running the model and returning it's performance metrics&#10;&#10;utils package hosts:&#10;&#9;- helpers.py for loading the config file, &#10;&#9;- logger.py for logging the specified outputs into a log file">
       <change afterPath="$PROJECT_DIR$/notebooks/__init__.py" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/notebooks/eda.ipynb" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notebooks/help.ipynb" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/config/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/config/config.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/data/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/data/load_data.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/data/processed/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/notebooks/feature_selection_impact.ipynb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/notebooks/model_selection_impact.ipynb" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/data/raw/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/features/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/features/build_features.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/features/select_features.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/evaluate_model.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/train_model.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/utils/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/utils/helpers.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/utils/logger.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/preprocess.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/preprocess_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config/config.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/config.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/load_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/load_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/preprocess_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/preprocess_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/evaluate_model.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/evaluate_model.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/train_model.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/train_model.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/utils/logger.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/logger.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/student_mat_preprocessed.csv" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -43,8 +29,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Jupyter Notebook" />
         <option value="Python Script" />
+        <option value="Jupyter Notebook" />
       </list>
     </option>
   </component>
@@ -89,6 +75,7 @@
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;Python.GradientBoosted.executor&quot;: &quot;Run&quot;,
     &quot;Python.RandomForest.executor&quot;: &quot;Run&quot;,
+    &quot;Python.brnet.executor&quot;: &quot;Run&quot;,
     &quot;Python.build_features.executor&quot;: &quot;Run&quot;,
     &quot;Python.cat_boost.executor&quot;: &quot;Run&quot;,
     &quot;Python.evaluate_model.executor&quot;: &quot;Run&quot;,
@@ -139,7 +126,11 @@
       <workItem from="1754278588102" duration="7318000" />
       <workItem from="1754292138158" duration="30178000" />
       <workItem from="1754406493608" duration="3908000" />
-      <workItem from="1754411518037" duration="6177000" />
+      <workItem from="1754411518037" duration="10575000" />
+      <workItem from="1754475038535" duration="870000" />
+      <workItem from="1754475932963" duration="6894000" />
+      <workItem from="1754483229420" duration="4596000" />
+      <workItem from="1754488592097" duration="2466000" />
     </task>
     <task id="LOCAL-00001" summary="first commit">
       <option name="closed" value="true" />
@@ -213,7 +204,15 @@
       <option name="project" value="LOCAL" />
       <updated>1754134974788</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Project Restructuring and Modularization&#10;- adds packages for data, features, models, and utils, &#10;- data package hosts: &#10;&#9;-specific csv's (e.g. csv with no feature engineering, csv that includes G1 and G2)&#10;&#9;- load_data file with method for loading the csv&#10;&#9;- preprocess data file with methods for encoding, scaling, building custom csvs, and splitting the dataframe into test and training datasets&#10;&#10;- features package hosts:&#10;&#9;- build_features.py for feature engineering&#10;&#9;- select_features.py for dropping features, and looking at feature importance and  select k best&#10;&#10;- models package hosts: &#10;&#9;- train_model.py for returning the best model after hyperparameter tuning and &#9;saving the model for future use&#9;&#10;&#9;- evaluate_model.py for running the model and returning it's performance metrics&#10;&#10;utils package hosts:&#10;&#9;- helpers.py for loading the config file, &#10;&#9;- logger.py for logging the specified outputs into a log file">
+      <option name="closed" value="true" />
+      <created>1754418689874</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1754418689874</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -248,7 +247,8 @@
     <MESSAGE value="Step B3&#10;preprocess.py:&#10;- trains the model from B2 on the training data" />
     <MESSAGE value="Step B4&#10;preprocess.py:&#10;- prints the MSE, MAE, MAPE, R2 of the model&#10;- prints a graph that shows the feature importances of the model" />
     <MESSAGE value="Step B5 &#10;main.py:&#10;- adds 5 fold K-fold for cross validation&#10;- removes MAPE metric evaluation because it doesnt fit the dataset" />
-    <option name="LAST_COMMIT_MESSAGE" value="Step B5 &#10;main.py:&#10;- adds 5 fold K-fold for cross validation&#10;- removes MAPE metric evaluation because it doesnt fit the dataset" />
+    <MESSAGE value="Project Restructuring and Modularization&#10;- adds packages for data, features, models, and utils, &#10;- data package hosts: &#10;&#9;-specific csv's (e.g. csv with no feature engineering, csv that includes G1 and G2)&#10;&#9;- load_data file with method for loading the csv&#10;&#9;- preprocess data file with methods for encoding, scaling, building custom csvs, and splitting the dataframe into test and training datasets&#10;&#10;- features package hosts:&#10;&#9;- build_features.py for feature engineering&#10;&#9;- select_features.py for dropping features, and looking at feature importance and  select k best&#10;&#10;- models package hosts: &#10;&#9;- train_model.py for returning the best model after hyperparameter tuning and &#9;saving the model for future use&#9;&#10;&#9;- evaluate_model.py for running the model and returning it's performance metrics&#10;&#10;utils package hosts:&#10;&#9;- helpers.py for loading the config file, &#10;&#9;- logger.py for logging the specified outputs into a log file" />
+    <option name="LAST_COMMIT_MESSAGE" value="Project Restructuring and Modularization&#10;- adds packages for data, features, models, and utils, &#10;- data package hosts: &#10;&#9;-specific csv's (e.g. csv with no feature engineering, csv that includes G1 and G2)&#10;&#9;- load_data file with method for loading the csv&#10;&#9;- preprocess data file with methods for encoding, scaling, building custom csvs, and splitting the dataframe into test and training datasets&#10;&#10;- features package hosts:&#10;&#9;- build_features.py for feature engineering&#10;&#9;- select_features.py for dropping features, and looking at feature importance and  select k best&#10;&#10;- models package hosts: &#10;&#9;- train_model.py for returning the best model after hyperparameter tuning and &#9;saving the model for future use&#9;&#10;&#9;- evaluate_model.py for running the model and returning it's performance metrics&#10;&#10;utils package hosts:&#10;&#9;- helpers.py for loading the config file, &#10;&#9;- logger.py for logging the specified outputs into a log file" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$random_forest.coverage" NAME="random_forest Coverage Results" MODIFIED="1754153551234" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
@@ -258,11 +258,12 @@
     <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$select_features.coverage" NAME="select_features Coverage Results" MODIFIED="1754412121744" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/features" />
     <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$gradient_boosted.coverage" NAME="gradient_boosted Coverage Results" MODIFIED="1754279068040" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/other_modules" />
     <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$fix_csv.coverage" NAME="fix_csv Coverage Results" MODIFIED="1754046775603" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$main.coverage" NAME="main Coverage Results" MODIFIED="1754416981680" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$main.coverage" NAME="main Coverage Results" MODIFIED="1754478631486" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$RandomForest.coverage" NAME="RandomForest Coverage Results" MODIFIED="1754144290954" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$preprocess.coverage" NAME="preprocess Coverage Results" MODIFIED="1754143624522" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$stacked_ensemble.coverage" NAME="stacked_ensemble Coverage Results" MODIFIED="1754148550104" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$preprocess_data.coverage" NAME="preprocess_data Coverage Results" MODIFIED="1754404916219" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/data" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$preprocess_data.coverage" NAME="preprocess_data Coverage Results" MODIFIED="1754480515686" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/data" />
     <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$cat_boost.coverage" NAME="cat_boost Coverage Results" MODIFIED="1754277402595" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/other_modules" />
+    <SUITE FILE_PATH="coverage/d683_advanced_ai_and_ml$brnet.coverage" NAME="brnet Coverage Results" MODIFIED="1754480641965" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

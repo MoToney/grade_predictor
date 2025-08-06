@@ -11,12 +11,16 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler, RobustScaler
 from sklearn.compose import ColumnTransformer
+
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
 
 def handle_missing_valued(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    populate missing values in dataframe
+    """
     num_cols = df.select_dtypes(include='number').columns
     cat_cols = df.select_dtypes(include='object').columns
 
@@ -27,6 +31,9 @@ def handle_missing_valued(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def get_binary_and_multi_categorical_features(df: pd.DataFrame):
+    """
+    return list of values that have binary or multi categorical features
+    """
     binary_features = []
     multi_features = []
     for col in df.columns:
@@ -58,6 +65,9 @@ def get_robust_scaling_features(df: pd.DataFrame, threshold: float = 0.05):
 
 
 def get_standard_scaling_features(df: pd.DataFrame, robust_features: list) -> pd.DataFrame:
+    """
+    return list of numeric features where standard scaling should be applied
+    """
     numeric_cols = df.select_dtypes(include='number').columns.tolist()
     standard_features = [col for col in numeric_cols if col not in robust_features]
     return standard_features
@@ -110,6 +120,9 @@ def build_linear_preprocessing_pipeline(df: pd.DataFrame) -> ColumnTransformer:
 
 
 def build_tree_preprocessing_pipeline(df: pd.DataFrame) -> ColumnTransformer:
+    """
+    build pipeline for preprocessing (decision tree)
+    """
     df = handle_missing_valued(df)
     binary_features, multi_features = get_binary_and_multi_categorical_features(df)
     robust_features = get_robust_scaling_features(df)
@@ -141,6 +154,9 @@ def build_tree_preprocessing_pipeline(df: pd.DataFrame) -> ColumnTransformer:
 
 
 def preprocess_and_transform(df: pd.DataFrame, target_column: str = None, model_type='tree'):
+    """
+    process and transform data to for tree or linear models
+    """
     df = df.copy()
 
     if target_column:
@@ -184,6 +200,9 @@ def preprocess_and_transform(df: pd.DataFrame, target_column: str = None, model_
 
 
 def save_processed_data(df: pd.DataFrame, filename: str):
+    """
+    save new DataFrame as a csv file
+    """
     processed_dir = os.path.join(os.path.dirname(__file__), "processed")
     os.makedirs(processed_dir, exist_ok=True)  # Create folder if it doesn't exist
 
@@ -191,18 +210,9 @@ def save_processed_data(df: pd.DataFrame, filename: str):
     df.to_csv(file_path, index=False)
 
 
-def split_data(df, target_column, test_size=0.2, random_state=8):
+def split_data(df, target_column="G3", test_size=0.2, random_state=8):
     """
     Split the DataFrame into training and testing sets.
-
-    Args:
-        df (pd.DataFrame): The cleaned and preprocessed dataframe.
-        target_column (str): The name of the target column.
-        test_size (float): Proportion of data to use as test set.
-        random_state (int): Seed for reproducibility.
-
-    Returns:
-        X_train, X_test, y_train, y_test: Split datasets.
     """
     if not isinstance(df, pd.DataFrame):
         raise ValueError("Input must be a pandas DataFrame")
@@ -210,11 +220,28 @@ def split_data(df, target_column, test_size=0.2, random_state=8):
     if target_column not in df.columns:
         raise ValueError(f"Target column '{target_column}' not found in DataFrame")
 
-    X = df.drop(columns=[target_column])
-    y = df[target_column]
+    X, y = get_X_y(df, target_column)
 
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=test_size, random_state=random_state
     )
 
     return X_train, X_test, y_train, y_test
+
+
+def get_X_y(df: pd.DataFrame, target_column="G3"):
+    """
+    Return the X and y for a DataFrame.
+    """
+    if not isinstance(df, pd.DataFrame):
+        raise ValueError("Input must be a pandas DataFrame")
+
+    if target_column not in df.columns:
+        raise ValueError(f"Target column '{target_column}' not found in DataFrame")
+
+    y = df[target_column]
+    X = df.drop(columns=[target_column])
+
+    return X, y
+
+    print(e)

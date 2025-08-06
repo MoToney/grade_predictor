@@ -1,6 +1,7 @@
 import time
 from catboost import CatBoostRegressor
 from sklearn.ensemble import RandomForestRegressor, ExtraTreesRegressor, GradientBoostingRegressor, StackingRegressor
+from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
 from sklearn.svm import SVR
 import joblib
@@ -16,23 +17,40 @@ MODEL_MAP = {
     'gradient_boosting': GradientBoostingRegressor,
     'svm': SVR,
     'cat_boost': CatBoostRegressor,
-    'stacking': StackingRegressor,
 }
 
 
 def train_model(X_train, y_train, config, model_name, save_dir='models/'):
-    if model_name not in MODEL_MAP:
+    if model_name not in MODEL_MAP and model_name != 'stacking':
         raise ValueError(f"Model '{model_name}' not supported.")
 
-    ModelClass = MODEL_MAP[model_name]
-    param_grid = config.get('param_grid', {}).get(model_name, None)
-    random_state = config.get('random_state', 8)
+    if model_name == 'stacking':
+        rf = joblib.load(os.path.join(save_dir, 'random_forest_best_model.pkl'))
+        gbt = joblib.load(os.path.join(save_dir, 'gradient_boosting_best_model.pkl'))
+        svm = SVR()
+        base_models = [
+            ('rf', rf),
+            ('gbt', gbt),
+            ('svm', svm)
+        ]
+        meta_model = LinearRegression()
+        model = StackingRegressor(
+            estimators=base_models,
+            final_estimator=meta_model,
+            cv=5,
+            n_jobs=-1
+        )
+        param_grid = None
+    else:
+        ModelClass = MODEL_MAP[model_name]
+        param_grid = config.get('param_grid', {}).get(model_name, None)
+        random_state = config.get('random_state', 8)
 
-    model_init_params = {}
-    if 'random_state' in ModelClass().get_params().keys():
-        model_init_params['random_state'] = random_state
+        model_init_params = {}
+        if 'random_state' in ModelClass().get_params().keys():
+            model_init_params['random_state'] = random_state
 
-    model = ModelClass(**model_init_params)
+        model = ModelClass(**model_init_params)
 
     try:
         logger.info(f"Training {model_name} model...")
@@ -57,6 +75,8 @@ def train_model(X_train, y_train, config, model_name, save_dir='models/'):
 
             logger.info(f"{model_name} best params: {best_params}")
             logger.info(f"{model_name} best CV score: {best_score}")
+
+
 
         else:
             model.fit(X_train, y_train)
