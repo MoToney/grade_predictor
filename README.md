@@ -1,13 +1,3 @@
-<strong> **DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. ** </strong>
-
-# WESTERN GOVERNORS UNIVERSITY
-
-## D683 – ADVANCED AI AND ML
-
-Welcome to Advanced AI and ML!
-
-For specific task instructions and requirements for this assessment, please refer to the course page.
-
 ## Requirements
 
 ### Software:
@@ -84,4 +74,5 @@ Regression Evaluation: RMSE=3.3419, MAE=2.5769, R2=0.4986
    - indicate that the model is off by around 15% which is not ideal but is good enough for rough estimation. 
    - It appears that there are large errors at times. 
 ###### R2(0.4986)
+
    - indicates that the model explains 50% of the variance, which is good for a real-worls dataset the feature engineering applied made a meaningful contribution to the model. 
